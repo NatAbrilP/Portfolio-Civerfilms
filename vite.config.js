@@ -98,4 +98,10 @@ function galleryManifest() {
 
 export default defineConfig({
   plugins: [react(), galleryManifest()],
+  build: {
+    target: 'es2020',
+    minify: 'oxc',
+    cssMinify: 'lightningcss',
+    reportCompressedSize: false,
+  },
 })

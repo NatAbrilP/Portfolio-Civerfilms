@@ -7,8 +7,8 @@ export default function Feature() {
         <img
           src="/images/Paisajes (1).webp"
           alt="Edificio de piedra con jardín y árboles"
-          width="8278"
-          height="5894"
+          width="2000"
+          height="1424"
           loading="lazy"
           decoding="async"
         />
@@ -16,7 +16,7 @@ export default function Feature() {
         <div className="shell feature__caption-wrap">
           <Reveal delay={100}>
             <figcaption className="feature__caption">
-              <span className="eyebrow">Arquitectura — 2024</span>
+              <span className="eyebrow">Arquitectura y Naturaleza</span>
               <p className="feature__quote">
                 “Busco que cada imagen no solo sea estéticamente impecable, sino
                 que cuente una <em>historia</em> y transmita una atmósfera única.”

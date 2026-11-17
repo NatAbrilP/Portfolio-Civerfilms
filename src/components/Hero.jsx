@@ -32,7 +32,6 @@ export default function Hero() {
 
           <div className="hero__meta">
             <span>Selección 2019—2026</span>
-            <span>Lanús, Buenos Aires</span>
           </div>
         </div>
 
@@ -41,8 +40,8 @@ export default function Hero() {
             <img
               src="/images/Animales (5).webp"
               alt="Primer plano de un guacamayo rojo"
-              width="4708"
-              height="3172"
+              width="2000"
+              height="1348"
               loading="eager"
               fetchPriority="high"
               decoding="async"

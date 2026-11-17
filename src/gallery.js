@@ -1,6 +1,7 @@
 import images from 'virtual:gallery-images'
 
-const MIX_INITIAL = 20
+const MIX_INITIAL_DESKTOP = 10
+const MIX_INITIAL_MOBILE = 6
 const MIX_STEP = 10
 const MIX_CURATED_LIMIT = 30
 
@@ -199,4 +200,4 @@ export const MIX_GALLERY = [
   ...GALLERY.filter((item) => !curatedIds.has(item.id)),
 ]
 
-export { MIX_INITIAL, MIX_STEP }
+export { MIX_INITIAL_DESKTOP, MIX_INITIAL_MOBILE, MIX_STEP }

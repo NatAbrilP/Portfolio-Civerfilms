@@ -6,7 +6,7 @@ Sitio web profesional para el fotógrafo Carlos Ponteprimo. Un portfolio visual 
 
 - Galería tipo revista con grilla responsive y composición adaptativa.
 - Filtros dinámicos por categoría: Mix, Books, Arquitectura, Paisajes, Mascotas, Naturaleza, Publicidad y Arte Editado.
-- Vista Mix inicial con 30 fotografías representativas y carga del resto del archivo bajo demanda.
+- Vista Mix inicial con 10 fotografías en escritorio y 6 en móvil, con carga incremental de 10 en 10.
 - Lightbox accesible construido con `<dialog>` nativo, sin dependencias externas.
 - Imágenes en formato WebP con carga diferida (`loading="lazy"` y `decoding="async"`).
 - Imagen principal del Hero con carga prioritaria (`loading="eager"` y `fetchpriority="high"`).
@@ -156,8 +156,9 @@ Si se cambia la imagen principal del Hero, actualizar también el `preload` y la
 
 ## Rendimiento y accesibilidad
 
-- Las fotografías de la galería usan carga diferida y decodificación asíncrona.
-- La vista Mix monta 30 imágenes al cargar; el resto del archivo se agrega al pulsar "Ver más".
+- Las fotografías de la galería usan carga diferida y decodificación asíncrona; las primeras 3 se cargan con prioridad alta.
+- Las imágenes WebP de `public/images/` están redimensionadas a un máximo de 2000 px y comprimidas para reducir el peso total del sitio.
+- La vista Mix monta 10 imágenes en escritorio y 6 en móvil (menos de 768px); cada clic en "+10 más" agrega el siguiente lote de 10 fotografías.
 - Las dimensiones reales se leen en build/dev para reservar el espacio y evitar saltos de layout.
 - El lightbox carga la imagen ampliada solo al abrirse.
 - Los botones de filtro, las imágenes y el lightbox incluyen etiquetas accesibles.

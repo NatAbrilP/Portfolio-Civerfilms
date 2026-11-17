@@ -42,7 +42,7 @@ export const APPROACH = [
     image: '/images/Publicidad.webp',
     alt: 'Control de videojuegos azul con un muñeco rosa',
     width: 595,
-    height: 425,
+    height: 426,
   },
 ]
 
@@ -51,7 +51,8 @@ export const CONTACT = {
   email: 'Civerfilms@Hotmail.com',
   phone: '11-6400-7604',
   phoneHref: '+541164007604',
-  address: 'Ucrania 421, Valentín Alsina (1822, Lanús Oeste, Bs. As., Argentina)',
+  whatsapp: 'https://wa.me/5491164007604',
+  address: 'Lanús Oeste, viajamos',
   location: 'Valentín Alsina, Lanús Oeste, Buenos Aires',
   locationShort: 'Lanús, Buenos Aires',
 }

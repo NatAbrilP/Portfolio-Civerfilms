@@ -1,13 +1,35 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { WORK_FILTERS } from '../data'
-import { GALLERY, MIX_GALLERY, MIX_INITIAL, MIX_STEP } from '../gallery'
+import { GALLERY, MIX_GALLERY, MIX_INITIAL_DESKTOP, MIX_INITIAL_MOBILE, MIX_STEP } from '../gallery'
 import Reveal from './Reveal'
 import { ArrowDown, ArrowUpRight } from './Icons'
+
+const MOBILE_QUERY = '(max-width: 767px)'
+const PRIORITY_COUNT = 3
+
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window === 'undefined'
+      ? false
+      : window.matchMedia(MOBILE_QUERY).matches,
+  )
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(MOBILE_QUERY)
+    const handleChange = (event) => setIsMobile(event.matches)
+
+    setIsMobile(mediaQuery.matches)
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
+  }, [])
+
+  return isMobile
+}
 
 const normalizeCategory = (value) =>
   value.trim().replace(/\s+/g, ' ').toLocaleLowerCase('es')
 
-const GalleryItem = memo(function GalleryItem({ item, index, onSelect }) {
+const GalleryItem = memo(function GalleryItem({ item, index, onSelect, priority }) {
   return (
     <Reveal
       className={`work__item${item.wide ? ' work__item--wide' : ''}`}
@@ -28,7 +50,8 @@ const GalleryItem = memo(function GalleryItem({ item, index, onSelect }) {
             alt={item.alt}
             width={item.width}
             height={item.height}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : undefined}
             decoding="async"
           />
           <span className="work__hover" aria-hidden="true">
@@ -49,39 +72,50 @@ const GalleryItem = memo(function GalleryItem({ item, index, onSelect }) {
 })
 
 export default function Work() {
+  const isMobile = useIsMobile()
+  const initialCount = isMobile ? MIX_INITIAL_MOBILE : MIX_INITIAL_DESKTOP
   const [activeFilter, setActiveFilter] = useState('Mix')
-  const [visibleMixCount, setVisibleMixCount] = useState(MIX_INITIAL)
+  const [visibleCount, setVisibleCount] = useState(initialCount)
   const [selected, setSelected] = useState(null)
   const dialogRef = useRef(null)
 
   const filterKey = normalizeCategory(activeFilter)
   const isMix = filterKey === 'mix'
 
-  const filteredWork = useMemo(() => {
-    if (isMix) return MIX_GALLERY.slice(0, visibleMixCount)
+  const currentWork = useMemo(() => {
+    if (isMix) return MIX_GALLERY
 
     return GALLERY.filter(
       (item) => normalizeCategory(item.category) === filterKey,
     )
-  }, [filterKey, isMix, visibleMixCount])
+  }, [filterKey, isMix])
+
+  const filteredWork = useMemo(
+    () => currentWork.slice(0, visibleCount),
+    [currentWork, visibleCount],
+  )
 
   const selectItem = useCallback((item) => setSelected(item), [])
   const closeLightbox = useCallback(() => setSelected(null), [])
 
   const selectFilter = useCallback((filter) => {
     setActiveFilter(filter)
-    setVisibleMixCount(MIX_INITIAL)
+    setVisibleCount(initialCount)
     setSelected(null)
-  }, [])
+  }, [initialCount])
 
   const showMore = useCallback(() => {
-    setVisibleMixCount((count) =>
-      Math.min(count + MIX_STEP, MIX_GALLERY.length),
+    setVisibleCount((count) =>
+      Math.min(count + MIX_STEP, currentWork.length),
     )
-  }, [])
+  }, [currentWork.length])
 
-  const remainingCount = MIX_GALLERY.length - visibleMixCount
-  const nextStep = Math.min(MIX_STEP, remainingCount)
+  const remainingCount = Math.max(currentWork.length - visibleCount, 0)
+  const nextBatchCount = Math.min(MIX_STEP, remainingCount)
+
+  useEffect(() => {
+    setVisibleCount(initialCount)
+  }, [initialCount])
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -148,9 +182,7 @@ export default function Work() {
             ))}
           </div>
           <p className="sr-only" aria-live="polite">
-            {isMix
-              ? `Mostrando ${filteredWork.length} de ${MIX_GALLERY.length} proyectos en Mix`
-              : `${filteredWork.length} proyectos en ${activeFilter}`}
+            {`Mostrando ${filteredWork.length} de ${currentWork.length} proyectos en ${activeFilter}`}
           </p>
         </Reveal>
 
@@ -161,32 +193,25 @@ export default function Work() {
               item={item}
               index={index}
               onSelect={selectItem}
+              priority={index < PRIORITY_COUNT}
             />
           ))}
         </div>
 
-        {isMix && !showAllMix && remainingCount > 0 && (
+        {remainingCount > 0 && (
           <Reveal className="work__more" delay={120}>
             <button
               type="button"
               className="work__more-button"
-              onClick={showRemainingWork}
+              onClick={showMore}
               aria-controls="work-grid"
             >
-              <span>Ver más</span>
-              <span className="work__more-count">{remainingCount} fotos</span>
+              <span>+{nextBatchCount} más</span>
+              <span className="work__more-count">{remainingCount} por mostrar</span>
               <ArrowDown />
             </button>
           </Reveal>
         )}
-
-        <Reveal className="work__foot">
-          <p>Para ver el archivo completo o pedir el PDF, escribime.</p>
-          <a className="text-link" href="#contacto">
-            Pedir portfolio
-            <ArrowUpRight />
-          </a>
-        </Reveal>
       </div>
 
       <dialog
@@ -205,6 +230,7 @@ export default function Work() {
                 width={selected.width}
                 height={selected.height}
                 loading="eager"
+                fetchPriority="high"
                 decoding="async"
               />
             </div>

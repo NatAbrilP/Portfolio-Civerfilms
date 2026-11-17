@@ -110,7 +110,13 @@ export default function Header() {
 
         <div className="menu__foot">
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a>
+          <a
+            href={CONTACT.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {CONTACT.phone}
+          </a>
           <span>{CONTACT.location}</span>
         </div>
       </div>

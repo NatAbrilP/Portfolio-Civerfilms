@@ -12,10 +12,13 @@ export default function Approach() {
             Enfoque
           </Reveal>
 
-          <Reveal as="h2" id="enfoque-title" className="section-head__title" delay={80}>
-            Cómo
-            <br />
-            <em>trabajo.</em>
+          <Reveal
+            as="h2"
+            id="enfoque-title"
+            className="section-head__title section-head__title--inline"
+            delay={80}
+          >
+            ¿Cómo <em>trabajo?</em>
           </Reveal>
 
           <Reveal delay={140} className="section-head__intro">

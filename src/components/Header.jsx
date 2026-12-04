@@ -54,8 +54,7 @@ export default function Header() {
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="shell site-header__inner">
           <a className="brand" href="#top" aria-label="Carlos Ponteprimo, ir al inicio">
-            <span className="brand__name">Carlos</span>
-            <span className="brand__dot" aria-hidden="true" />
+            <span className="brand__name">Carlos Ponteprimo</span>
           </a>
 
           <nav className="site-nav" aria-label="Navegación principal">

@@ -11,10 +11,15 @@ export default function Hero() {
           </p>
 
           <h1 id="hero-title" className="hero__title">
-            <span className="hero__name">Carlos</span>
-            <span className="hero__sub">
-              <em>Ponteprimo</em>
-            </span>
+            <img
+              className="hero__logo"
+              src="/images/logo.jpg"
+              alt="Carlos Ponteprimo — Fotografía"
+              width="471"
+              height="467"
+              loading="eager"
+              decoding="async"
+            />
           </h1>
 
           <p className="hero__intro">
@@ -54,10 +59,10 @@ export default function Hero() {
 
           <figure className="hero__detail">
             <img
-              src="/images/Paisajes y editadas (17).webp"
-              alt="Columnas clásicas de un edificio contra el cielo azul"
-              width="398"
-              height="600"
+              src="/images/hero.jpg"
+              alt="Fachada de una iglesia clásica en blanco y negro"
+              width="283"
+              height="425"
               loading="lazy"
               decoding="async"
             />
